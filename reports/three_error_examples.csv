@@ -1,0 +1,4 @@
+service_date,item_id,day_type,event_flag,rain_flag,units_prepared,units_sold,stockout_flag,pred,eval_demand,err
+2026-10-02,chicken_biryani,regular,0,0,122.0,122.0,1,91.88005317685204,246,-154.11994682314796
+2026-10-05,samosa,regular,0,0,248.0,227.0,0,168.95723526990898,227,-58.04276473009102
+2026-09-30,samosa,regular,1,0,185.0,185.0,1,165.96433852930602,222,-56.03566147069398

@@ -1,0 +1,10 @@
+[project]
+name = "smart-canteen-planner"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["pandas", "numpy", "scikit-learn", "scipy", "matplotlib", "joblib", "tabulate", "streamlit", "reportlab", "pytest"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+filterwarnings = ["ignore"]

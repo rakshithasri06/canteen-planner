@@ -1,0 +1,262 @@
+{
+  "team_id": "TEAM-RK-01",
+  "variant": "V1",
+  "seed": 2026,
+  "currency": "INR",
+  "start_date": "2026-08-03",
+  "n_weeks": 10,
+  "future_weeks_calendar": 2,
+  "split": {
+    "train_weeks": 6,
+    "val_weeks": 2,
+    "holdout_weeks": 2
+  },
+  "slots": {
+    "breakfast": {
+      "start_hour": 8,
+      "window_hours": 3
+    },
+    "lunch": {
+      "start_hour": 12,
+      "window_hours": 3
+    },
+    "snack": {
+      "start_hour": 16,
+      "window_hours": 3
+    }
+  },
+  "global": {
+    "penalty_multiplier": 1.0,
+    "interval_low": 0.1,
+    "interval_high": 0.9,
+    "min_residual_samples": 25
+  },
+  "items": [
+    {
+      "item_id": "idli_set",
+      "meal_slot": "breakfast",
+      "price_band": "low",
+      "price": 30,
+      "unit_cost": 13,
+      "salvage_frac": 0.0,
+      "shelf_life_hours": 4,
+      "shortage_penalty": 5,
+      "max_capacity": 260,
+      "base_demand": 120
+    },
+    {
+      "item_id": "masala_dosa",
+      "meal_slot": "breakfast",
+      "price_band": "mid",
+      "price": 45,
+      "unit_cost": 20,
+      "salvage_frac": 0.0,
+      "shelf_life_hours": 4,
+      "shortage_penalty": 8,
+      "max_capacity": 170,
+      "base_demand": 70
+    },
+    {
+      "item_id": "veg_meals",
+      "meal_slot": "lunch",
+      "price_band": "mid",
+      "price": 70,
+      "unit_cost": 34,
+      "salvage_frac": 0.1,
+      "shelf_life_hours": 5,
+      "shortage_penalty": 10,
+      "max_capacity": 340,
+      "base_demand": 160
+    },
+    {
+      "item_id": "chicken_biryani",
+      "meal_slot": "lunch",
+      "price_band": "high",
+      "price": 110,
+      "unit_cost": 58,
+      "salvage_frac": 0.0,
+      "shelf_life_hours": 4,
+      "shortage_penalty": 20,
+      "max_capacity": 220,
+      "base_demand": 90
+    },
+    {
+      "item_id": "samosa",
+      "meal_slot": "snack",
+      "price_band": "low",
+      "price": 15,
+      "unit_cost": 6,
+      "salvage_frac": 0.1,
+      "shelf_life_hours": 6,
+      "shortage_penalty": 3,
+      "max_capacity": 420,
+      "base_demand": 180
+    },
+    {
+      "item_id": "cold_coffee",
+      "meal_slot": "snack",
+      "price_band": "mid",
+      "price": 40,
+      "unit_cost": 14,
+      "salvage_frac": 0.5,
+      "shelf_life_hours": 24,
+      "shortage_penalty": 6,
+      "max_capacity": 240,
+      "base_demand": 80
+    }
+  ],
+  "generator": {
+    "dow_profile": {
+      "Mon": 1.0,
+      "Tue": 1.04,
+      "Wed": 1.02,
+      "Thu": 1.06,
+      "Fri": 0.94,
+      "Sat": 0.62
+    },
+    "item_dow_tilt": {
+      "chicken_biryani": {
+        "Fri": 1.25,
+        "Sat": 1.1
+      },
+      "cold_coffee": {
+        "Mon": 1.1
+      }
+    },
+    "effects": {
+      "exam": {
+        "idli_set": 0.1,
+        "masala_dosa": 0.05,
+        "veg_meals": -0.08,
+        "chicken_biryani": -0.15,
+        "samosa": 0.12,
+        "cold_coffee": 0.3
+      },
+      "pre_holiday": {
+        "idli_set": -0.15,
+        "masala_dosa": -0.15,
+        "veg_meals": -0.2,
+        "chicken_biryani": -0.2,
+        "samosa": -0.15,
+        "cold_coffee": -0.1
+      },
+      "half_day": {
+        "idli_set": 0.0,
+        "masala_dosa": 0.0,
+        "veg_meals": -0.35,
+        "chicken_biryani": -0.35,
+        "samosa": -0.3,
+        "cold_coffee": -0.3
+      },
+      "event": {
+        "idli_set": 0.05,
+        "masala_dosa": 0.1,
+        "veg_meals": 0.1,
+        "chicken_biryani": 0.2,
+        "samosa": 0.35,
+        "cold_coffee": 0.45
+      },
+      "rain": {
+        "idli_set": -0.05,
+        "masala_dosa": -0.05,
+        "veg_meals": -0.1,
+        "chicken_biryani": -0.12,
+        "samosa": 0.15,
+        "cold_coffee": -0.25
+      }
+    },
+    "nbinom_k": 30,
+    "manager_buffer": 1.1,
+    "manager_noise_sd": 0.08,
+    "manager_event_awareness": 0.5,
+    "rain_prob": 0.15,
+    "closure": {
+      "week": 5,
+      "dow": "Tue",
+      "demand_factor": 0.12
+    },
+    "surprise": {
+      "week": 9,
+      "dow": "Fri",
+      "note": "Unannounced alumni meet + department industrial-visit return, not on the event calendar",
+      "lift": {
+        "idli_set": 0.0,
+        "masala_dosa": 0.0,
+        "veg_meals": 0.55,
+        "chicken_biryani": 0.85,
+        "samosa": 0.25,
+        "cold_coffee": 0.35
+      }
+    },
+    "events": [
+      [
+        4,
+        "Thu",
+        "Technical symposium"
+      ],
+      [
+        7,
+        "Thu",
+        "Cultural fest day 1"
+      ],
+      [
+        7,
+        "Fri",
+        "Cultural fest day 2"
+      ],
+      [
+        9,
+        "Wed",
+        "Inter-department sports day"
+      ],
+      [
+        11,
+        "Tue",
+        "Placement drive"
+      ],
+      [
+        12,
+        "Thu",
+        "Alumni talk series"
+      ]
+    ],
+    "exam_weeks": [
+      3,
+      4
+    ],
+    "pre_holiday": [
+      [
+        6,
+        "Sat"
+      ],
+      [
+        8,
+        "Fri"
+      ],
+      [
+        10,
+        "Sat"
+      ]
+    ],
+    "half_day": [
+      [
+        2,
+        "Sat"
+      ],
+      [
+        10,
+        "Wed"
+      ]
+    ],
+    "messy_rows": {
+      "item_case": 7,
+      "date_format": 5,
+      "missing_leftover": 4,
+      "duplicate": 1,
+      "unexplained_residual_frac": 0.03,
+      "documented_disposal_frac": 0.05
+    },
+    "manager_rule": "reactive_two_week_avg",
+    "manager_rule_note": "Default manager habit = mean of the last 2 same-weekday SALES x buffer, calendar-blind (typical rule of thumb; sales are capped by prep so stock-outs feed back into next week's prep). 'informed_calendar' = near-oracle benchmark."
+  }
+}

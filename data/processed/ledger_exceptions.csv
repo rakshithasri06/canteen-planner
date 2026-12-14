@@ -1,0 +1,7 @@
+service_date,meal_slot,item_id,units_prepared,units_sold,leftover_units,other_disposal_units,price_band,event_flag,day_type,rain_flag,sellout_hour,source,residual_units,ledger_status,leftover_derived,stockout_flag,excluded
+2026-08-08,snack,samosa,123.0,80.0,43.0,0.0,low,0,regular,0,,SYNTHETIC,0.0,MISSING_LEFTOVER,True,0,
+2026-08-15,breakfast,idli_set,81.0,81.0,0.0,0.0,low,0,half_day,0,,SYNTHETIC,0.0,MISSING_LEFTOVER,True,1,
+2026-08-19,breakfast,idli_set,95.0,95.0,0.0,0.0,low,0,exam,0,,SYNTHETIC,0.0,MISSING_LEFTOVER,True,1,
+2026-09-07,snack,samosa,165.0,165.0,0.0,0.0,low,0,regular,0,,SYNTHETIC,0.0,MISSING_LEFTOVER,True,1,
+2026-09-21,lunch,chicken_biryani,87.0,82.0,7.0,0.0,high,0,regular,0,,SYNTHETIC,-2.0,UNEXPLAINED_EXCESS,False,0,
+2026-10-08,lunch,chicken_biryani,118.0,97.0,24.0,0.0,high,0,regular,0,,SYNTHETIC,-3.0,UNEXPLAINED_EXCESS,False,0,

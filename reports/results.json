@@ -1,0 +1,622 @@
+{
+  "ledger": {
+    "rows": 360,
+    "status": {
+      "OK": 354,
+      "MISSING_LEFTOVER": 4,
+      "UNEXPLAINED_EXCESS": 2
+    },
+    "censored": 186,
+    "excluded": 6,
+    "cleaning": [
+      {
+        "issue": "item_id casing/whitespace",
+        "rows_affected": 7,
+        "action": "stripped + lowercased"
+      },
+      {
+        "issue": "non-ISO date format",
+        "rows_affected": 5,
+        "action": "dd/mm/yyyy -> ISO date"
+      },
+      {
+        "issue": "duplicate (date,item) rows",
+        "rows_affected": 1,
+        "action": "kept first, dropped repeat"
+      }
+    ]
+  },
+  "eda": {
+    "leakage_ok": true,
+    "leakage_worst": 0.0,
+    "stockout_rate": 0.5254237288135594
+  },
+  "split": {
+    "train_end": "2026-09-13",
+    "val_start": "2026-09-14",
+    "val_end": "2026-09-27",
+    "hold_start": "2026-09-28",
+    "hold_end": "2026-10-11"
+  },
+  "best_model": "gbm_log",
+  "holdout": [
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 25.615497716350706,
+      "WAPE_uncensored": 0.268412480436787,
+      "bias_uncensored": 23.579746442590718,
+      "CMAE": 13.886396525900974,
+      "censored_lower_bound_violation_rate": 0.42857142857142855,
+      "MAE_truth": 27.636216849436135,
+      "WAPE_truth": 0.24390875375820073,
+      "bias_truth": -1.8315810696116799,
+      "RMSE_truth": 36.64897353489623,
+      "model": "naive_last_week",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.7638888888888888
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 22.688774871756518,
+      "WAPE_uncensored": 0.23774475939668027,
+      "bias_uncensored": 18.861623080937786,
+      "CMAE": 11.210328800521815,
+      "censored_lower_bound_violation_rate": 0.2619047619047619,
+      "MAE_truth": 23.588149143839903,
+      "WAPE_truth": 0.208181752679146,
+      "bias_truth": -2.788730799193681,
+      "RMSE_truth": 31.887486794253157,
+      "model": "rolling_mean",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.75
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 17.24610231046128,
+      "WAPE_uncensored": 0.1807136113565625,
+      "bias_uncensored": 9.305591305086985,
+      "CMAE": 10.542330799880514,
+      "censored_lower_bound_violation_rate": 0.42857142857142855,
+      "MAE_truth": 21.436604284335893,
+      "WAPE_truth": 0.18919287919492328,
+      "bias_truth": -9.926090998278358,
+      "RMSE_truth": 30.542460741103643,
+      "model": "ridge_log",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.75
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 17.828547073446416,
+      "WAPE_uncensored": 0.18681676989290688,
+      "bias_uncensored": 9.482421320626488,
+      "CMAE": 11.277967917442375,
+      "censored_lower_bound_violation_rate": 0.42857142857142855,
+      "MAE_truth": 22.080078497121065,
+      "WAPE_truth": 0.19487198477478754,
+      "bias_truth": -10.15284842464022,
+      "RMSE_truth": 31.527456683988007,
+      "model": "ridge_log_a0.3",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.7916666666666666
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 17.43365906857589,
+      "WAPE_uncensored": 0.18267892841679242,
+      "bias_uncensored": 9.65229814419999,
+      "CMAE": 10.077842501766984,
+      "censored_lower_bound_violation_rate": 0.42857142857142855,
+      "MAE_truth": 21.163308352036033,
+      "WAPE_truth": 0.18678085331534622,
+      "bias_truth": -9.476827776747683,
+      "RMSE_truth": 30.15750423844437,
+      "model": "ridge_log_a3",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.7777777777777778
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 19.88054830401831,
+      "WAPE_uncensored": 0.20831870384930118,
+      "bias_uncensored": 10.175479713601653,
+      "CMAE": 11.259858641569046,
+      "censored_lower_bound_violation_rate": 0.42857142857142855,
+      "MAE_truth": 22.667437723722134,
+      "WAPE_truth": 0.2000558367379252,
+      "bias_truth": -6.634298547837364,
+      "RMSE_truth": 31.83720945658301,
+      "model": "gbm_log",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.7083333333333334
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 15.244885177511701,
+      "WAPE_uncensored": 0.15974381953382852,
+      "bias_uncensored": 0.21039598899612907,
+      "CMAE": 12.599424181950164,
+      "censored_lower_bound_violation_rate": 0.6904761904761905,
+      "MAE_truth": 26.382868247348178,
+      "WAPE_truth": 0.23284708431099152,
+      "bias_truth": -19.907693476168287,
+      "RMSE_truth": 36.957983030653104,
+      "model": "gbm_log",
+      "censor_aware": false,
+      "coverage_p10_p90": 0.4305555555555556
+    },
+    {
+      "n": 72,
+      "n_uncensored": 30,
+      "MAE_uncensored": 17.8854389707854,
+      "WAPE_uncensored": 0.18741291272216626,
+      "bias_uncensored": 9.740535509344317,
+      "CMAE": 10.158788577544794,
+      "censored_lower_bound_violation_rate": 0.38095238095238093,
+      "MAE_truth": 21.024248411074026,
+      "WAPE_truth": 0.18555355302737558,
+      "bias_truth": -8.280194773057863,
+      "RMSE_truth": 30.232528724576827,
+      "model": "blend",
+      "censor_aware": true,
+      "coverage_p10_p90": 0.7916666666666666
+    }
+  ],
+  "holdout_excl_surprise": {
+    "n": 66,
+    "n_uncensored": 29,
+    "MAE_uncensored": 20.47851502870218,
+    "WAPE_uncensored": 0.214009706606257,
+    "bias_uncensored": 10.613927748146063,
+    "CMAE": 11.774592564420418,
+    "censored_lower_bound_violation_rate": 0.43243243243243246,
+    "MAE_truth": 20.449993875026102,
+    "WAPE_truth": 0.18712042087227543,
+    "bias_truth": -2.9592965922427097,
+    "RMSE_truth": 25.947024566433164
+  },
+  "policy_holdout": [
+    {
+      "policy": "A_manager_as_logged",
+      "prepared_units": 7759,
+      "demand_units": 8158,
+      "waste_units": 640,
+      "lost_units": 1039,
+      "waste_cost": 14943.4,
+      "lost_cost": 36241.0,
+      "total_cost": 51184.4,
+      "stockout_rate": 0.5416666666666666,
+      "item_days": 72,
+      "fill_rate": 0.8726403530277029,
+      "waste_pct_of_prepared": 0.08248485629591443
+    },
+    {
+      "policy": "B_forecast_mean",
+      "prepared_units": 7682,
+      "demand_units": 8158,
+      "waste_units": 578,
+      "lost_units": 1054,
+      "waste_cost": 11380.2,
+      "lost_cost": 37580.0,
+      "total_cost": 48960.2,
+      "stockout_rate": 0.6111111111111112,
+      "item_days": 72,
+      "fill_rate": 0.8708016670752635,
+      "waste_pct_of_prepared": 0.07524082270242125
+    },
+    {
+      "policy": "C_cost_optimal",
+      "prepared_units": 8634,
+      "demand_units": 8158,
+      "waste_units": 1128,
+      "lost_units": 652,
+      "waste_cost": 19661.600000000002,
+      "lost_cost": 24832.0,
+      "total_cost": 44493.6,
+      "stockout_rate": 0.4027777777777778,
+      "item_days": 72,
+      "fill_rate": 0.9200784506006374,
+      "waste_pct_of_prepared": 0.13064628214037527
+    },
+    {
+      "policy": "R_informed_manager_REFERENCE",
+      "prepared_units": 8725,
+      "demand_units": 8158,
+      "waste_units": 1050,
+      "lost_units": 483,
+      "waste_cost": 20787.8,
+      "lost_cost": 19747.0,
+      "total_cost": 40534.8,
+      "stockout_rate": 0.3472222222222222,
+      "item_days": 72,
+      "fill_rate": 0.9407943123314538,
+      "waste_pct_of_prepared": 0.12034383954154727
+    }
+  ],
+  "saving_holdout": {
+    "mean_saving_per_day": 557.5666666666667,
+    "ci_low": -54.8349999999999,
+    "ci_high": 1387.376666666667,
+    "pct_saving": 0.13071951610256252,
+    "n_days": 12,
+    "baseline_cost_per_day": 4265.366666666667
+  },
+  "saving_holdout_vs_B": {
+    "mean_saving_per_day": 372.21666666666664,
+    "ci_low": -99.0295833333333,
+    "ci_high": 893.15125,
+    "pct_saving": 0.09122920249508783,
+    "n_days": 12,
+    "baseline_cost_per_day": 4080.016666666667
+  },
+  "policy_rolling": [
+    {
+      "policy": "A_manager_as_logged",
+      "prepared_units": 22321,
+      "demand_units": 23246,
+      "waste_units": 2123,
+      "lost_units": 3048,
+      "waste_cost": 42225.4,
+      "lost_cost": 106291.0,
+      "total_cost": 148516.4,
+      "stockout_rate": 0.5380952380952381,
+      "item_days": 210,
+      "fill_rate": 0.8688806676417449,
+      "waste_pct_of_prepared": 0.09511222615474217
+    },
+    {
+      "policy": "B_forecast_mean",
+      "prepared_units": 22318,
+      "demand_units": 23246,
+      "waste_units": 1964,
+      "lost_units": 2892,
+      "waste_cost": 36895.6,
+      "lost_cost": 103484.0,
+      "total_cost": 140379.6,
+      "stockout_rate": 0.5380952380952381,
+      "item_days": 210,
+      "fill_rate": 0.8755914996128367,
+      "waste_pct_of_prepared": 0.08800071691011739
+    },
+    {
+      "policy": "C_cost_optimal",
+      "prepared_units": 24740,
+      "demand_units": 23246,
+      "waste_units": 3437,
+      "lost_units": 1943,
+      "waste_cost": 55578.200000000004,
+      "lost_cost": 75209.0,
+      "total_cost": 130787.2,
+      "stockout_rate": 0.40476190476190477,
+      "item_days": 210,
+      "fill_rate": 0.9164157274369784,
+      "waste_pct_of_prepared": 0.1389248181083266
+    },
+    {
+      "policy": "R_informed_manager_REFERENCE",
+      "prepared_units": 25708,
+      "demand_units": 23246,
+      "waste_units": 3492,
+      "lost_units": 1030,
+      "waste_cost": 66498.0,
+      "lost_cost": 40089.0,
+      "total_cost": 106587.0,
+      "stockout_rate": 0.3047619047619048,
+      "item_days": 210,
+      "fill_rate": 0.9556913017293298,
+      "waste_pct_of_prepared": 0.1358332036720087
+    },
+    {
+      "policy": "C_ignoring_censoring",
+      "prepared_units": 21370,
+      "demand_units": 23246,
+      "waste_units": 1618,
+      "lost_units": 3494,
+      "waste_cost": 28627.4,
+      "lost_cost": 124681.0,
+      "total_cost": 153308.4,
+      "stockout_rate": 0.6238095238095238,
+      "item_days": 210,
+      "fill_rate": 0.849694571109008,
+      "waste_pct_of_prepared": 0.07571361722040243
+    }
+  ],
+  "saving_rolling": {
+    "mean_saving_per_day": 506.54857142857145,
+    "ci_low": 50.98542857142848,
+    "ci_high": 961.622285714286,
+    "pct_saving": 0.11937536864615626,
+    "n_days": 35,
+    "baseline_cost_per_day": 4243.325714285714
+  },
+  "saving_rolling_vs_B": {
+    "mean_saving_per_day": 274.0685714285714,
+    "ci_low": 42.25985714285707,
+    "ci_high": 520.3915714285714,
+    "pct_saving": 0.0683318658836469,
+    "n_days": 35,
+    "baseline_cost_per_day": 4010.8457142857146
+  },
+  "saving_rolling_naive_model": {
+    "mean_saving_per_day": -136.91428571428565,
+    "ci_low": -410.50642857142856,
+    "ci_high": 144.1145714285715,
+    "pct_saving": -0.032265796908624224,
+    "n_days": 35,
+    "baseline_cost_per_day": 4243.325714285714
+  },
+  "rolling_forecast": {
+    "n": 210,
+    "n_uncensored": 88,
+    "MAE_uncensored": 20.898433777241607,
+    "WAPE_uncensored": 0.2245497157994214,
+    "bias_uncensored": 15.99487018468304,
+    "CMAE": 11.296820918345643,
+    "censored_lower_bound_violation_rate": 0.38524590163934425,
+    "MAE_truth": 23.109026264748156,
+    "WAPE_truth": 0.20876260498998161,
+    "bias_truth": -4.429731433177702,
+    "RMSE_truth": 30.548260344786925
+  },
+  "rolling_forecast_naive": {
+    "n": 210,
+    "n_uncensored": 88,
+    "MAE_uncensored": 16.34558484655436,
+    "WAPE_uncensored": 0.17563021568947298,
+    "bias_uncensored": 6.569218969940237,
+    "CMAE": 12.613043287113765,
+    "censored_lower_bound_violation_rate": 0.7213114754098361,
+    "MAE_truth": 26.542114899616987,
+    "WAPE_truth": 0.23977648321946,
+    "bias_truth": -16.628088665601698,
+    "RMSE_truth": 35.52363281585176
+  },
+  "rolling_n_days": 35,
+  "reference_informed_manager_cost": 106587.0,
+  "coverage_holdout": 0.7083333333333334,
+  "n_oof_calibration": 174,
+  "AT01": {
+    "id": "AT-01",
+    "passed": true,
+    "best_seller": "samosa",
+    "never_below_sold": true,
+    "drop_naive_pct": 13.013698630136986,
+    "drop_aware_pct": 16.315789473684212,
+    "aware_vs_naive_qty_gap_pct": 25.196850393700785,
+    "bias": {
+      "naive_sold_minus_truth": -25.155913978494624,
+      "aware_est_minus_truth": -4.377642988087703,
+      "naive_mae": 25.155913978494624,
+      "aware_mae": 16.635335776067578,
+      "n": 186
+    },
+    "target_date": "2026-10-07",
+    "injected": [
+      {
+        "model": "aware",
+        "ledger": "base",
+        "forecast": 169.1,
+        "recommended_qty": 190
+      },
+      {
+        "model": "aware",
+        "ledger": "injected",
+        "forecast": 141.0,
+        "recommended_qty": 159
+      },
+      {
+        "model": "naive",
+        "ledger": "base",
+        "forecast": 139.8,
+        "recommended_qty": 146
+      },
+      {
+        "model": "naive",
+        "ledger": "injected",
+        "forecast": 122.4,
+        "recommended_qty": 127
+      }
+    ]
+  },
+  "AT02": {
+    "id": "AT-02",
+    "passed": true,
+    "date": "2026-09-30",
+    "items_changed": 6,
+    "direction_agrees_with_history": true,
+    "table": [
+      {
+        "item_id": "idli_set",
+        "forecast_event": 111.2,
+        "rec_qty_event": 120,
+        "forecast_cancelled": 107.7,
+        "rec_qty_cancelled": 117,
+        "delta_qty": -3,
+        "delta_%": -2.5,
+        "hist_event_lift_%": -3.2
+      },
+      {
+        "item_id": "masala_dosa",
+        "forecast_event": 78.9,
+        "rec_qty_event": 85,
+        "forecast_cancelled": 77.0,
+        "rec_qty_cancelled": 83,
+        "delta_qty": -2,
+        "delta_%": -2.4,
+        "hist_event_lift_%": 4.6
+      },
+      {
+        "item_id": "veg_meals",
+        "forecast_event": 173.7,
+        "rec_qty_event": 193,
+        "forecast_cancelled": 165.2,
+        "rec_qty_cancelled": 184,
+        "delta_qty": -9,
+        "delta_%": -4.7,
+        "hist_event_lift_%": 24.2
+      },
+      {
+        "item_id": "chicken_biryani",
+        "forecast_event": 98.5,
+        "rec_qty_event": 105,
+        "forecast_cancelled": 94.8,
+        "rec_qty_cancelled": 101,
+        "delta_qty": -4,
+        "delta_%": -3.8,
+        "hist_event_lift_%": 21.3
+      },
+      {
+        "item_id": "samosa",
+        "forecast_event": 166.0,
+        "rec_qty_event": 187,
+        "forecast_cancelled": 158.0,
+        "rec_qty_cancelled": 178,
+        "delta_qty": -9,
+        "delta_%": -4.8,
+        "hist_event_lift_%": 32.5
+      },
+      {
+        "item_id": "cold_coffee",
+        "forecast_event": 91.8,
+        "rec_qty_event": 118,
+        "forecast_cancelled": 88.2,
+        "rec_qty_cancelled": 114,
+        "delta_qty": -4,
+        "delta_%": -3.4,
+        "hist_event_lift_%": 29.2
+      }
+    ]
+  },
+  "AT03": {
+    "id": "AT-03",
+    "passed": true,
+    "date": "2026-09-29",
+    "qty_monotone": true,
+    "waste_units_nondecreasing": true,
+    "lost_units_nonincreasing": true,
+    "replanning_never_worse": true,
+    "summary": [
+      {
+        "penalty_mult": 0.0,
+        "total_qty": 726,
+        "exp_waste_units": 86.2,
+        "exp_lost_units": 60.4,
+        "mean_stockout_prob": 0.4,
+        "exp_waste_cost": 1475.1,
+        "exp_lost_cost": 1753.3,
+        "exp_total_cost": 3228.4
+      },
+      {
+        "penalty_mult": 0.5,
+        "total_qty": 746,
+        "exp_waste_units": 98.1,
+        "exp_lost_units": 52.3,
+        "mean_stockout_prob": 0.4,
+        "exp_waste_cost": 1745.4,
+        "exp_lost_cost": 1747.4,
+        "exp_total_cost": 3492.8
+      },
+      {
+        "penalty_mult": 1.0,
+        "total_qty": 759,
+        "exp_waste_units": 106.4,
+        "exp_lost_units": 47.7,
+        "mean_stockout_prob": 0.3,
+        "exp_waste_cost": 1897.2,
+        "exp_lost_cost": 1828.4,
+        "exp_total_cost": 3725.6
+      },
+      {
+        "penalty_mult": 2.0,
+        "total_qty": 787,
+        "exp_waste_units": 124.8,
+        "exp_lost_units": 38.1,
+        "mean_stockout_prob": 0.3,
+        "exp_waste_cost": 2333.2,
+        "exp_lost_cost": 1785.8,
+        "exp_total_cost": 4119.0
+      },
+      {
+        "penalty_mult": 4.0,
+        "total_qty": 819,
+        "exp_waste_units": 148.1,
+        "exp_lost_units": 29.4,
+        "mean_stockout_prob": 0.2,
+        "exp_waste_cost": 2798.2,
+        "exp_lost_cost": 1943.9,
+        "exp_total_cost": 4742.2
+      }
+    ],
+    "replan": [
+      {
+        "penalty_mult": 0.0,
+        "qty_old_plan": 759,
+        "qty_new_plan": 726,
+        "exp_cost_old_plan": 3288.9,
+        "exp_cost_new_plan": 3228.4,
+        "saving_from_replanning": 60.5
+      },
+      {
+        "penalty_mult": 0.5,
+        "qty_old_plan": 759,
+        "qty_new_plan": 746,
+        "exp_cost_old_plan": 3507.3,
+        "exp_cost_new_plan": 3492.8,
+        "saving_from_replanning": 14.5
+      },
+      {
+        "penalty_mult": 1.0,
+        "qty_old_plan": 759,
+        "qty_new_plan": 759,
+        "exp_cost_old_plan": 3725.6,
+        "exp_cost_new_plan": 3725.6,
+        "saving_from_replanning": 0.0
+      },
+      {
+        "penalty_mult": 2.0,
+        "qty_old_plan": 759,
+        "qty_new_plan": 787,
+        "exp_cost_old_plan": 4162.3,
+        "exp_cost_new_plan": 4119.0,
+        "saving_from_replanning": 43.3
+      },
+      {
+        "penalty_mult": 4.0,
+        "qty_old_plan": 759,
+        "qty_new_plan": 819,
+        "exp_cost_old_plan": 5035.7,
+        "exp_cost_new_plan": 4742.2,
+        "saving_from_replanning": 293.5
+      }
+    ]
+  },
+  "surprise": {
+    "date": "2026-10-02",
+    "rank_truth": 1,
+    "rank_est_residual": 10,
+    "rank_sales_residual": 14,
+    "n_days": 35,
+    "truth_pct": 42.61049468789947,
+    "sales_pct": -6.284532062237492,
+    "est_pct": 9.496225047188132
+  },
+  "next_service": {
+    "date": "2026-10-12",
+    "calendar_source": "event_calendar.csv",
+    "event_flag": 0,
+    "model_version": "29aded3b",
+    "total_qty": 754
+  },
+  "spot_counts": {
+    "status": "NOT_PROVIDED",
+    "note": "data/raw/spot_counts.csv is an empty template - record 2 real days (SRS s05) and re-run the pipeline."
+  },
+  "runtime_s": 98.6
+}

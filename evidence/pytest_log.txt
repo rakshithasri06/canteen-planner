@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/smart-canteen-planner
+configfile: pyproject.toml
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_requirements.py::test_FR01_raw_file_is_never_modified PASSED  [  4%]
+tests/test_requirements.py::test_FR01_reconciliation_flags_unexplained_residual PASSED [  8%]
+tests/test_requirements.py::test_FR01_documented_disposal_is_not_flagged PASSED [ 12%]
+tests/test_requirements.py::test_T2_schema_cleaning_logged PASSED        [ 16%]
+tests/test_requirements.py::test_T3_leakage_check_passes PASSED          [ 20%]
+tests/test_requirements.py::test_T3_splits_are_chronological_and_disjoint PASSED [ 24%]
+tests/test_requirements.py::test_T3_truth_never_in_feature_path PASSED   [ 28%]
+tests/test_requirements.py::test_FR02_model_beats_baselines_on_validation PASSED [ 32%]
+tests/test_requirements.py::test_FR03_censored_demand_never_below_sold PASSED [ 36%]
+tests/test_requirements.py::test_FR03_newsvendor_quantity_monotone_in_critical_ratio PASSED [ 40%]
+tests/test_requirements.py::test_FR03_quantity_respects_capacity PASSED  [ 44%]
+tests/test_requirements.py::test_FR04_three_policies_simulated PASSED    [ 48%]
+tests/test_requirements.py::test_FR04_cost_optimal_beats_manager_with_positive_ci PASSED [ 52%]
+tests/test_requirements.py::test_FR04_ignoring_censoring_is_worse_than_aware PASSED [ 56%]
+tests/test_requirements.py::test_FR05_intervals_ordered_and_probabilities_valid PASSED [ 60%]
+tests/test_requirements.py::test_FR05_override_requires_reason_and_is_logged PASSED [ 64%]
+tests/test_requirements.py::test_FR05_override_validation PASSED         [ 68%]
+tests/test_requirements.py::test_T6_graceful_errors PASSED               [ 72%]
+tests/test_requirements.py::test_NFR01_constraints_checked_and_violations_detected PASSED [ 76%]
+tests/test_requirements.py::test_NFR02_costs_assumptions_horizon_declared PASSED [ 80%]
+tests/test_requirements.py::test_NFR03_closure_day_is_excluded_and_changes_training PASSED [ 84%]
+tests/test_requirements.py::test_AT01_best_seller_sells_out_early PASSED [ 88%]
+tests/test_requirements.py::test_AT02_event_cancelled PASSED             [ 92%]
+tests/test_requirements.py::test_AT03_penalty_change PASSED              [ 96%]
+tests/test_requirements.py::test_CP2_no_fabricated_observed_sales PASSED [100%]
+
+============================== 25 passed in 4.43s ==============================

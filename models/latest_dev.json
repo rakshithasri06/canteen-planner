@@ -1,0 +1,19 @@
+{
+  "model": "gbm_log",
+  "censor_aware": true,
+  "cutoff": "2026-09-27",
+  "n_train": 246,
+  "seed": 2026,
+  "data_hash": "b2a10ba9",
+  "imputer_cv": {
+    "chicken_biryani": 0.15529711641070232,
+    "cold_coffee": 0.1976353337179055,
+    "idli_set": 0.15523743495490752,
+    "masala_dosa": 0.24727745851196928,
+    "samosa": 0.17709292803471138,
+    "veg_meals": 0.19464811510830896
+  },
+  "trained_at": "2026-12-13 20:47:27",
+  "version": "cbf4f055",
+  "path": "forecaster_dev_gbm_log_cbf4f055.joblib"
+}

@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 5f8309c8f788b3b5afb447ff887136110a0bbdb4 Student Team <team@example.invalid> 1797135962 +0000	commit (initial): T1-T2: config, transparent synthetic generator, ledger reconciliation, cleaning log, closure corrections
+5f8309c8f788b3b5afb447ff887136110a0bbdb4 e15fb30e26b2842bce9537e938d18ee78843f36c Student Team <team@example.invalid> 1797156446 +0000	commit: T3-T7: EDA+leakage test, models+calibration, simulator, AT evidence, CLI, dashboard, tests, report, docs

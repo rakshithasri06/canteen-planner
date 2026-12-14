@@ -1,0 +1,2 @@
+logged_at,service_date,item_id,recommended_qty,manager_qty,reason,stockout_prob_before,stockout_prob_after,expected_cost_delta,model_version
+2026-12-13 10:02:37,2026-10-12,chicken_biryani,87,60.0,Guest lunch cancelled,0.439,0.948,996.7,c04bb2b2

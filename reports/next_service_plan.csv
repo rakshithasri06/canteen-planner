@@ -1,0 +1,7 @@
+item_id,meal_slot,forecast,p10,p50,p90,critical_ratio,rec_qty,stockout_prob,exp_waste_units,exp_lost_units,exp_cost,override_qty,final_qty,final_stockout_prob,final_exp_cost,delta_cost_vs_rec
+idli_set,breakfast,113.8,87,120,151,0.629,128,0.351,14.8,6.0,325.4,,128,0.351,325.4,0.0
+masala_dosa,breakfast,65.6,36,65,90,0.623,73,0.366,12.1,4.6,394.2,,73,0.366,394.2,0.0
+veg_meals,lunch,134.6,98,138,193,0.601,146,0.396,17.0,13.8,1155.8,,146,0.396,1155.8,0.0
+chicken_biryani,lunch,81.2,62,86,107,0.554,87,0.439,7.6,6.0,870.1,,87,0.439,870.1,0.0
+samosa,snack,186.3,135,183,254,0.69,222,0.308,37.6,9.2,313.7,,222,0.308,313.7,0.0
+cold_coffee,snack,78.1,49,76,108,0.821,98,0.177,22.1,2.7,240.4,,98,0.177,240.4,0.0

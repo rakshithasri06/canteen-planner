@@ -1,0 +1,4 @@
+issue,rows_affected,action
+item_id casing/whitespace,7,stripped + lowercased
+non-ISO date format,5,dd/mm/yyyy -> ISO date
+"duplicate (date,item) rows",1,"kept first, dropped repeat"
